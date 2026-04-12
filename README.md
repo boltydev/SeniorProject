@@ -1,1 +1,2 @@
-# SeniorProject
+# SeniorProject - Lune Ai Assistant
+
