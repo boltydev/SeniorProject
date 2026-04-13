@@ -128,46 +128,6 @@ node test.js
 
 ---
 
-# 🪞 MagicMirror² Integration (Optional)
-
-To use this inside MagicMirror²:
-
-### Install MagicMirror²:
-
-https://magicmirror.builders/
-
-### Place module in:
-
-```bash
-~/MagicMirror/modules/MMM-AI-Assistant
-```
-
-### Start MagicMirror:
-
-```bash
-npm run start
-```
-
----
-
-# 🔊 (Optional) Voice Configuration
-
-### macOS – list voices:
-
-```bash
-say -v ?
-```
-
-Example:
-
-```text
-Serena (British Female)
-Samantha
-Alex
-```
-
----
-
 # ⚠️ Common Issues
 
 ### ❌ Ollama not running
@@ -230,5 +190,3 @@ This project is designed to:
 * Integrate seamlessly into MagicMirror²
 
 ---
-
-Enjoy building your AI assistant 🧠🔊
