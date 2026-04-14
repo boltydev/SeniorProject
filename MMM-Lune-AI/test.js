@@ -1,7 +1,7 @@
 const readline = require("readline-sync");
 const { getAIResponse, speak } = require("./ai");
 
-console.log("🧠 Local AI Assistant Test Mode");
+console.log("Lune Test Mode");
 console.log("Type 'exit' to quit\n");
 
 async function runAssistant() {
