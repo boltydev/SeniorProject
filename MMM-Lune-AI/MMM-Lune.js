@@ -5,6 +5,20 @@ Module.register("MMM-AI-Lune", {
 
   start() {
     this.response = this.config.text;
+    this.video = document.createElement("video");
+    this.video.autoplay = true;
+
+  // Get camera access
+    navigator.mediaDevices.getUserMedia({ video: true })
+      .then((stream) => {
+        this.video.srcObject = stream;
+      })
+      .catch((err) => {
+        console.error("Camera error:", err);
+      });
+
+  // Initialize MediaPipe AFTER camera
+    this.initializeFaceMesh();
   },
 
   getDom() {

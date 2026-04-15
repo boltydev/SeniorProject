@@ -18,7 +18,20 @@ async function getAIResponse(prompt) {
 }
 
 function speak(text) {
-  say.speak(text);
+  stopSpeaking(); // stop any current speech first
+
+  isSpeaking = true;
+
+  say.speak(text, null, 1.0, (err) => {
+    isSpeaking = false;
+    if (err) console.error(err);
+  });
+}
+
+function stopSpeaking() {
+  console.log("🛑 Stopping speech");
+  say.stop();
+  isSpeaking = false;
 }
 
 module.exports = { getAIResponse, speak };

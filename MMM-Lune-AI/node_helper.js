@@ -1,23 +1,55 @@
-const NodeHelper = require("node_helper");
-const { getAIResponse, speak } = require("./ai");
+const { getAIResponse, speak, stopSpeaking } = require("./ai");
 
-module.exports = NodeHelper.create({
-  start() {
-    console.log("AI Assistant started");
-  },
+let isProcessing = false;
+let isStopped = false;
 
-  socketNotificationReceived: async function(notification, payload) {
-    if (notification === "PROCESS_AI") {
-      try {
-        const response = await getAIResponse(payload);
+socketNotificationReceived: async function(notification, payload) {
+  if (notification === "PROCESS_AI") {
 
-        speak(response); // TTS
+    // 🛑 STOP command
+    if (
+      payload.userInput &&
+      payload.userInput.toLowerCase().includes("stop")
+    ) {
+      console.log("🛑 STOP command received");
 
-        this.sendSocketNotification("AI_RESPONSE", response);
-      } catch (err) {
-        console.error(err);
-        this.sendSocketNotification("AI_RESPONSE", "Error occurred");
-      }
+      isStopped = true;
+      stopSpeaking();
+
+      return;
+    }
+
+    // ▶️ Resume command (optional)
+    if (
+      payload.userInput &&
+      payload.userInput.toLowerCase().includes("resume")
+    ) {
+      console.log("▶️ RESUME command");
+
+      isStopped = false;
+      return;
+    }
+
+    // ⛔ Block AI if stopped
+    if (isStopped) {
+      console.log("⛔ AI blocked (stopped)");
+      return;
+    }
+
+    try {
+      stopSpeaking();
+
+      const response = await getAIResponse(
+        payload.userInput,
+        payload.faceData
+      );
+
+      speak(response);
+
+      this.sendSocketNotification("AI_RESPONSE", response);
+
+    } catch (error) {
+      console.error(error);
     }
   }
-});
+}
